@@ -49,7 +49,7 @@ class Post extends Model
      */
     public function calculateReadingTime(): int
     {
-        $text = strip_tags($this->content ?: $this->description);
+        $text = strip_tags((string) ($this->content ?: $this->description));
         $wordCount = str_word_count($text);
         return max(1, (int) ceil($wordCount / 200));
     }
